@@ -1,0 +1,644 @@
+/* ===========================================
+   NOVAPLAY - GLOBAL STYLES
+=========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:#141414;
+    color:#fff;
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    overflow-x:hidden;
+
+}
+
+/* ===========================================
+   NAVBAR
+=========================================== */
+
+.navbar{
+
+    background:#111 !important;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.45);
+
+}
+
+.navbar-brand{
+
+    color:#E50914 !important;
+
+    font-size:30px;
+
+    font-weight:bold;
+
+    letter-spacing:1px;
+
+}
+
+.nav-link{
+
+    color:#fff !important;
+
+    margin-left:12px;
+
+    transition:.3s;
+
+}
+
+.nav-link:hover{
+
+    color:#E50914 !important;
+
+}
+
+/* ===========================================
+   HERO
+=========================================== */
+
+.hero{
+
+    background:
+
+    linear-gradient(
+        rgba(0,0,0,.75),
+        rgba(0,0,0,.60)
+    ),
+
+    url("https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+
+    background-position:center;
+
+    min-height:75vh;
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.hero h1{
+
+    font-size:58px;
+
+    font-weight:700;
+
+    line-height:1.2;
+
+}
+
+.hero p{
+
+    color:#d1d5db;
+
+    font-size:20px;
+
+    max-width:600px;
+
+}
+
+/* ===========================================
+   BUTTONS
+=========================================== */
+
+.btn{
+
+    transition:.3s ease;
+
+    border-radius:10px;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.btn-danger{
+
+    background:#E50914;
+
+    border:none;
+
+}
+
+.btn-danger:hover{
+
+    background:#ff1f2d;
+
+}
+
+.btn-warning{
+
+    color:#000;
+
+    font-weight:bold;
+
+}
+
+.btn-primary{
+
+    font-weight:600;
+
+}
+
+.btn-info{
+
+    font-weight:600;
+
+}
+
+/* ===========================================
+   SECTION TITLES
+=========================================== */
+
+section{
+
+    margin-bottom:70px;
+
+}
+
+h2{
+
+    font-size:38px;
+
+    font-weight:700;
+
+}
+
+.text-secondary{
+
+    color:#9CA3AF !important;
+
+}
+/* ===========================================
+   MOVIE CARDS
+=========================================== */
+
+.movie-card{
+
+    background:#1c1c1c;
+
+    border:none;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    transition:all .35s ease;
+
+    cursor:pointer;
+
+    height:100%;
+
+}
+
+.movie-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 40px rgba(229,9,20,.35);
+
+}
+
+.movie-card img{
+
+    width:100%;
+
+    height:340px;
+
+    object-fit:cover;
+
+    transition:transform .4s ease;
+
+}
+
+.movie-card:hover img{
+
+    transform:scale(1.05);
+
+}
+
+.card-body{
+
+    padding:18px;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.card-body h5{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+}
+
+.card-body p{
+
+    color:#9ca3af;
+
+    margin-bottom:15px;
+
+    font-size:17px;
+
+}
+
+.card-body .btn{
+
+    margin-top:auto;
+
+}
+
+/* ===========================================
+   BADGES
+=========================================== */
+
+.badge{
+
+    font-size:13px;
+
+    padding:8px 12px;
+
+    border-radius:8px;
+
+    font-weight:600;
+
+}
+
+/* ===========================================
+   SEARCH BOX
+=========================================== */
+
+.form-control{
+
+    background:#202020;
+
+    color:#fff;
+
+    border:1px solid #2f2f2f;
+
+    border-radius:10px;
+
+}
+
+.form-control:focus{
+
+    background:#2d2d2d;
+
+    color:#fff;
+
+    border-color:#E50914;
+
+    box-shadow:none;
+
+}
+
+.form-control::placeholder{
+
+    color:#9ca3af;
+
+}
+
+/* ===========================================
+   DASHBOARD CARDS
+=========================================== */
+
+.dashboard-card{
+
+    background:#1b1b1b;
+
+    border:none;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    padding:28px;
+
+    transition:.35s;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 12px 30px rgba(229,9,20,.30);
+
+}
+
+/* ===========================================
+   FOOTER
+=========================================== */
+
+footer{
+
+    background:#111;
+
+    border-top:1px solid #2b2b2b;
+
+    padding:60px 0;
+
+}
+
+footer h3{
+
+    color:#E50914;
+
+    font-weight:bold;
+
+}
+
+footer h5{
+
+    color:#fff;
+
+    margin-bottom:18px;
+
+}
+
+footer ul{
+
+    list-style:none;
+
+    padding:0;
+
+}
+
+footer ul li{
+
+    margin-bottom:10px;
+
+}
+
+footer ul li a{
+
+    color:#9ca3af;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+footer ul li a:hover{
+
+    color:#E50914;
+
+}
+
+footer p{
+
+    color:#9ca3af;
+
+}
+/* ===========================================
+   SECTION SPACING
+=========================================== */
+
+section{
+
+    padding-top:20px;
+    padding-bottom:20px;
+
+}
+
+/* ===========================================
+   CARD ANIMATIONS
+=========================================== */
+
+.movie-card{
+
+    position:relative;
+
+}
+
+.movie-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    right:0;
+    bottom:0;
+
+    height:4px;
+
+    background:#E50914;
+
+    transform:scaleX(0);
+
+    transition:.35s;
+
+}
+
+.movie-card:hover::after{
+
+    transform:scaleX(1);
+
+}
+
+/* ===========================================
+   IMAGE SHADOW
+=========================================== */
+
+.card-img-top{
+
+    display:block;
+
+}
+
+/* ===========================================
+   SCROLLBAR
+=========================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#E50914;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#ff3030;
+
+}
+
+/* ===========================================
+   LINKS
+=========================================== */
+
+a{
+
+    text-decoration:none;
+
+}
+
+a:hover{
+
+    text-decoration:none;
+
+}
+
+/* ===========================================
+   RESPONSIVE
+=========================================== */
+
+@media (max-width:992px){
+
+.hero{
+
+    min-height:60vh;
+
+}
+
+.hero h1{
+
+    font-size:44px;
+
+}
+
+.card-body h5{
+
+    font-size:20px;
+
+}
+
+.movie-card img{
+
+    height:300px;
+
+}
+
+}
+
+@media (max-width:768px){
+
+.hero{
+
+    text-align:center;
+
+    padding:30px 15px;
+
+}
+
+.hero h1{
+
+    font-size:34px;
+
+}
+
+.hero p{
+
+    font-size:16px;
+
+}
+
+.navbar-brand{
+
+    font-size:24px;
+
+}
+
+.movie-card img{
+
+    height:260px;
+
+}
+
+.card-body{
+
+    padding:15px;
+
+}
+
+h2{
+
+    font-size:30px;
+
+}
+
+.btn-lg{
+
+    width:100%;
+
+    margin-bottom:10px;
+
+}
+
+}
+
+@media (max-width:576px){
+
+.movie-card img{
+
+    height:240px;
+
+}
+
+.hero{
+
+    min-height:50vh;
+
+}
+
+.hero h1{
+
+    font-size:28px;
+
+}
+
+.hero p{
+
+    font-size:15px;
+
+}
+
+footer{
+
+    text-align:center;
+
+}
+
+}

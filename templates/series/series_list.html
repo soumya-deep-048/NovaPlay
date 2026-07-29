@@ -1,0 +1,363 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Series | NovaPlay</title>
+
+    <!-- Bootstrap CSS -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet"
+          href="{% static 'style.css' %}">
+
+</head>
+
+<body class="bg-dark text-white">
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-black">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold text-danger"
+           href="/">
+
+            🎬 NovaPlay
+
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="navbarNav">
+
+            <!-- Left Menu -->
+
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="/">
+
+                        Home
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{% url 'movie_list' %}">
+
+                        Movies
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link active"
+                       href="{% url 'series_list' %}">
+
+                        Series
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{% url 'watchlist' %}">
+
+                        My List
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+            <!-- Search -->
+
+            <form class="d-flex me-3"
+                  action="{% url 'search' %}"
+                  method="GET">
+
+                <input
+                    class="form-control me-2"
+                    type="search"
+                    name="q"
+                    placeholder="Search series..."
+                    required>
+
+                <button
+                    class="btn btn-danger">
+
+                    Search
+
+                </button>
+
+            </form>
+
+            <!-- Right Menu -->
+
+            <ul class="navbar-nav">
+
+                {% if user.is_authenticated %}
+
+                <li class="nav-item">
+
+                    <span class="nav-link text-warning fw-bold">
+
+                        Hi, {{ user.username }}
+
+                    </span>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{% url 'dashboard' %}">
+
+                        📊 Dashboard
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{% url 'profile' %}">
+
+                        👤 Profile
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{% url 'logout' %}">
+
+                        Logout
+
+                    </a>
+
+                </li>
+
+                {% else %}
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{% url 'login' %}">
+
+                        Login
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{% url 'register' %}">
+
+                        Register
+
+                    </a>
+
+                </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ================= PAGE HEADER ================= -->
+
+<section class="container text-center py-5">
+
+    <h1 class="display-4 fw-bold">
+
+        📺 Explore Series
+
+    </h1>
+
+    <p class="text-secondary fs-5">
+
+        Watch popular TV shows, web series and exclusive originals.
+
+    </p>
+
+    <span class="badge bg-danger fs-6 px-3 py-2">
+
+        {{ series|length }} Series Available
+
+    </span>
+
+</section>
+
+<!-- ================= SERIES ================= -->
+ <div class="container mb-5">
+
+    <div class="row g-4">
+
+        {% for item in series %}
+
+        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+
+            <div class="card movie-card text-white shadow-lg h-100">
+
+                {% if item.poster %}
+
+                <img src="{{ item.poster.url }}"
+                     class="card-img-top"
+                     alt="{{ item.title }}"
+                     style="height:340px; object-fit:cover;">
+
+                {% else %}
+
+                <img src="https://via.placeholder.com/300x450?text=No+Poster"
+                     class="card-img-top"
+                     alt="No Poster"
+                     style="height:340px; object-fit:cover;">
+
+                {% endif %}
+
+                <div class="card-body d-flex flex-column">
+
+                    <h5 class="card-title">
+
+                        {{ item.title }}
+
+                    </h5>
+
+                    <p class="card-text">
+
+                        📺 {{ item.genre }}
+
+                    </p>
+
+                    {% if item.description %}
+
+                    <p class="text-secondary small">
+
+                        {{ item.description|truncatechars:80 }}
+
+                    </p>
+
+                    {% endif %}
+
+                    <div class="mt-auto">
+
+                        <a href="{% url 'series_detail' item.id %}"
+                           class="btn btn-danger w-100">
+
+                            ▶ View Details
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="text-center py-5">
+
+                <h2 class="text-warning">
+
+                    📺 No Series Available
+
+                </h2>
+
+                <p class="text-secondary">
+
+                    There are no series available right now.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="bg-black mt-5 py-5">
+
+    <div class="container text-center">
+
+        <h3 class="text-danger fw-bold">
+
+            🎬 NovaPlay
+
+        </h3>
+
+        <p class="text-secondary">
+
+            Unlimited Movies • TV Shows • Entertainment
+
+        </p>
+
+        <hr class="border-secondary">
+
+        <p class="text-secondary mb-0">
+
+            © 2026 NovaPlay. All Rights Reserved.
+
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
