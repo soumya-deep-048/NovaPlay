@@ -4,6 +4,8 @@ NovaPlay is a modern OTT (Over-The-Top) streaming platform built with **Django**
 
 ---
 
+Live URL: https://novaplay-irc1.onrender.com/
+
 ## 📸 Preview
 
 > Add screenshots of your homepage here after deployment.
