@@ -42,7 +42,6 @@ INSTALLED_APPS = [
     'movies',
     'series',
     'watchlist',
-    'subscriptions',
     'reviews',
     'dashboard',
 ]
